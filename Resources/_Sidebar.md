@@ -1,2 +1,0 @@
-## &nbsp;Resources
-* - [[Download|Download]]

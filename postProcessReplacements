@@ -1,6 +1,0 @@
-#
-# This file defines regular expression patterns and replacements which are applied to 
-# sidebar files as a post-processing step
-#
-J Unit=JUnit
-Chorus.wiki=Chorus 
