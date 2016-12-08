@@ -20,11 +20,11 @@ then we may need to allow some time for that message to be send and arrive, and 
 
 In Java, steps can be annotated with @PassesWithin to allow some time for a condition to pass, e.g:
 
-@PassesWithin(length=5)
-@Step("there are (\d+) rows in the grid")
-public void checkRowsInGrid(int rowCount) {
-      assertEquals(rowCount, grid.getRowCount());
-}
+    @PassesWithin(length=5)
+    @Step("there are (\d+) rows in the grid")
+    public void checkRowsInGrid(int rowCount) {
+          assertEquals(rowCount, grid.getRowCount());
+    }
 
 When executing this step, Chorus will run the assertion periodically (every 100ms, configurable) for 5 seconds until the first time it passes.
 Only if 5 seconds elapses within the assertion passing, then the step is considered to have failed
