@@ -4,6 +4,8 @@
 ### PUBLISH_STEP
 
 The Chorus client sends this message to provide details of a Step which the interpreter can ask to execute
+In general all steps are sent on establishing a web socket connection to the StepServer, followed by a 'STEPS_ALIGNED'
+- but it's also possible to publish a new step dynamically even after STEPS_ALIGNED has been sent
 
     {
       type: "PUBLISH_STEP"
@@ -18,6 +20,7 @@ The Chorus client sends this message to provide details of a Step which the inte
 ### STEPS_ALIGNED
 
 Once all steps have been published, the Chorus client should send this message
+This message signals to the interpreter that the Chorus client is ready for testing to begin.
 
     {
       type: "STEPS_ALIGNED"
