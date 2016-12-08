@@ -5,7 +5,7 @@
 
 The Chorus client sends this message to provide details of a Step which the interpreter can ask to execute
 In general all steps are sent on establishing a web socket connection to the StepServer, followed by a 'STEPS_ALIGNED'
-- but it's also possible to publish a new step dynamically even after STEPS_ALIGNED has been sent
+However, it's also possible to publish a new step dynamically even after STEPS_ALIGNED has been sent
 
     {
       type: "PUBLISH_STEP"
