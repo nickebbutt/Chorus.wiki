@@ -2,7 +2,7 @@
 
 ### CONNECT
 
-A Chorus client has connected the server
+A Chorus client should send this message first once a web socket connection has been established to the server
 This message must be sent before PUBLISH_STEP
 
     {
