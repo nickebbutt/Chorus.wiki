@@ -2,7 +2,7 @@
 
 ### CONNECT
 
-A Chorus client should send this message first once a web socket connection has been established to the server
+A Chorus client should send this message first once a web socket connection has been established to the server.
 This message must be sent before PUBLISH_STEP
 
     {
@@ -13,8 +13,8 @@ This message must be sent before PUBLISH_STEP
 
 ### PUBLISH_STEP
 
-The Chorus client sends this message to provide details of a Step which the interpreter can ask to execute
-In general all steps are sent on establishing a web socket connection to the StepServer, followed by a 'STEPS_ALIGNED'
+The Chorus client sends this message to provide details of a Step which the interpreter can ask to execute..
+In general all steps are sent on establishing a web socket connection to the StepServer, followed by a 'STEPS_ALIGNED'.
 However, it's also possible to publish a new step dynamically even after STEPS_ALIGNED has been sent
 
     {
@@ -29,7 +29,7 @@ However, it's also possible to publish a new step dynamically even after STEPS_A
 
 ### STEPS_ALIGNED
 
-Once all steps have been published, the Chorus client should send this message
+Once all steps have been published, the Chorus client should send this message.
 This message signals to the interpreter that the Chorus client is ready for testing to begin.
 
     {
@@ -40,8 +40,8 @@ This message signals to the interpreter that the Chorus client is ready for test
 
 ### EXECUTE_STEP
 
-The Chorus interpreter will send a Chorus client this message to ask for a step to be invoked
-Note, arguments are generated my matching the capture groups in the pattern against the step text in the feature file
+The Chorus interpreter will send a Chorus client this message to ask for a step to be invoked.
+Note, arguments are generated my matching the capture groups in the pattern against the step text in the feature file.
 These will be sent as Strings - if required the client library should do type coercion into required types
 
     {
@@ -59,7 +59,7 @@ These will be sent as Strings - if required the client library should do type co
 
 ### STEP_SUCCESS
 
-The Chorus client will send a this message back to the interpeter to signal the successful execution of a Step
+The Chorus client will send a this message back to the interpeter to signal the successful execution of a Step.
 The contextVariables are sent back unchanged, unless the step implementation explicitly modifies or clears them
 
     {
@@ -74,7 +74,7 @@ The contextVariables are sent back unchanged, unless the step implementation exp
 
 ### STEP_FAILURE
 
-The Chorus client will send a this message back to the interpeter to signal a failure while executing a Step
+The Chorus client will send a this message back to the interpeter to signal a failure while executing a Step.
 This is used when an assertion fails (a condition being testing is false ) or when a technical problem or error condition prevents successful execution
 
     {
