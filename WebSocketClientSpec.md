@@ -57,13 +57,13 @@ These will be sent as Strings - if required the client library should do type co
     }
 
 
-### STEP_SUCCESS
+### STEP_SUCCEEDED
 
 The Chorus client will send a this message back to the interpeter to signal the successful execution of a Step.
 The contextVariables are sent back unchanged, unless the step implementation explicitly modifies or clears them
 
     {
-      "type" : "STEP_SUCCESS",
+      "type" : "STEP_SUCCEEDED",
       "executionId" : "2001251-1034",
       "chorusClientId" : "fusionWidgetTestClient"                    # Unique ID representing the client component
       "result" : "janick",               # Optional field, result is a short String representing a result of invoking the step which is shown in the interpreter output/test results
@@ -72,13 +72,13 @@ The contextVariables are sent back unchanged, unless the step implementation exp
       }
     }
 
-### STEP_FAILURE
+### STEP_FAILED
 
-The Chorus client will send a this message back to the interpeter to signal a failure while executing a Step.
+The Chorus client will send a this message back to the interpreter to signal a failure while executing a Step.
 This is used when an assertion fails (a condition being testing is false ) or when a technical problem or error condition prevents successful execution
 
     {
-      "type" : "STEP_FAILURE",
+      "type" : "STEP_FAILED",
       "executionId" : "2001251-1034",
       "chorusClientId" : "fusionWidgetTestClient"                    # Unique ID representing the client component
       "description" : "No such text field exists",
