@@ -22,8 +22,7 @@ However, it's also possible to publish a new step dynamically even after STEPS_A
       "stepId" : "123e4567-e89b-12d3-a456-426655440000"              # a_uuid_which_uniquely_identifies_step
       "chorusClientId" : "fusionWidgetTestClient"                    # Unique ID representing the client component
       "pattern" : "I type (.*) into the (.*) text field"             # a regular expression to match against step text in the feature files, may contain capture groups
-      "isPending" : false                                            # mark a step as pending implementation, optional, if not present defaults to false
-      "pendingMessage" : "this is not yet implemented"               # if a step is pending, explains why this is so, this is optional even if a step is marked pending
+      "pendingMessage" : "This step is pending implementation"       # Optional, set this text to indicate a step is 'pending' and the interpreter will skip any scenario which uses it
       "technicalDescription" : "exported by the class LoginDialog"   # May contain technical details which help to identify and describe the step to a developer, e.g. this may include implementing Class name,  line number if appropriate and available
     }
 
