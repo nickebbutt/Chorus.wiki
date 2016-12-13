@@ -1,5 +1,16 @@
 
 
+## Notes on identifiers in messages
+
+It is expected initially that there will only be one client (chorusClientId) active per web socket connection
+However, chorusClientId is generally sent with each message, to facilitate the multiplexing of messages from more than
+one client over the same connection, if this becomes necessary
+
+The identifier for a client is the field 'chorusClientId'
+The identifier for a step is a compound key formed from 'chorusClientId' and a unique 'stepId'
+The identifier for an execution of a step is the step identifier fields plus an additional 'executionId'
+
+
 ### CONNECT
 
 A Chorus client should send this message first once a web socket connection has been established to the server.
@@ -19,8 +30,8 @@ However, it's also possible to publish a new step dynamically even after STEPS_A
 
     {
       "type" : "PUBLISH_STEP"
-      "stepId" : "123e4567-e89b-12d3-a456-426655440000"              # a_uuid_which_uniquely_identifies_step
       "chorusClientId" : "fusionWidgetTestClient"                    # Unique ID representing the client component
+      "stepId" : "123e4567-e89b-12d3-a456-426655440000"              # A uuid which uniquely identifies the step
       "pattern" : "I type (.*) into the (.*) text field"             # a regular expression to match against step text in the feature files, may contain capture groups
       "pendingMessage" : "This step is pending implementation"       # Optional, set this text to indicate a step is 'pending' and the interpreter will skip any scenario which uses it
       "technicalDescription" : "exported by the class LoginDialog"   # May contain technical details which help to identify and describe the step to a developer, e.g. this may include implementing Class name,  line number if appropriate and available
@@ -45,11 +56,12 @@ These will be sent as Strings - if required the client library should do type co
 
     {
       "type" : "EXECUTE_STEP",
+      "chorusClientId" : "fusionWidgetTestClient"                  # Unique ID representing the client component
       "stepId" : "123e4567-e89b-12d3-a456-426655440000",           # UUID of the step to execute
       "executionID" : "2001251-1034",                              # A String identifier uniquely identifying this step execution
       "pattern" : "I type (.*) into the (.*) text field",          # Pattern associated with the step being executed
       "arguments" : [ "janick", "username" ],                      # Arguments, a List of String, one value per capture group in the pattern
-      "timeoutPeriod" : 60,                                        # Number of seconds after which the interpreter will time out the step execution and fail the step, the client must respond within this timeframe
+      "timeoutPeriodSeconds" : 60,                                        # Number of seconds after which the interpreter will time out the step execution and fail the step, the client must respond within this timeframe
       "contextVariables" : {                                      # A map of Chorus Context variables conveying test state, initially supporting only fields of type Number, String or Boolean
         "loginId" : "Nick E",                                     # these variables are passed to the step implementation and may be referred to during the step execution
       }
@@ -63,9 +75,10 @@ The contextVariables are sent back unchanged, unless the step implementation exp
 
     {
       "type" : "STEP_SUCCEEDED",
-      "executionId" : "2001251-1034",
       "chorusClientId" : "fusionWidgetTestClient"                    # Unique ID representing the client component
-      "result" : "janick",               # Optional field, result is a short String representing a result of invoking the step which is shown in the interpreter output/test results
+      "stepId" : "123e4567-e89b-12d3-a456-426655440000",             # UUID of the step to executed
+      "executionId" : "2001251-1034",
+      "result" : "janick",                                           # Optional field, result is a short String representing a result of invoking the step which is shown in the interpreter output/test results
       "contextVariables" : {
         "loginId" : "Nick E",
       }
@@ -78,9 +91,10 @@ This is used when an assertion fails (a condition being testing is false ) or wh
 
     {
       "type" : "STEP_FAILED",
-      "executionId" : "2001251-1034",
       "chorusClientId" : "fusionWidgetTestClient"                    # Unique ID representing the client component
+      "stepId" : "123e4567-e89b-12d3-a456-426655440000",             # UUID of the step to executed
+      "executionId" : "2001251-1034",
       "description" : "No such text field exists",
-      "errorText" : ""                               # Optional, in the case of an error condition preventing step success may be a stack trace or line number indication error location
+      "errorText" : ""                                               # Optional, in the case of an error condition preventing step success may be a stack trace or line number indication error location
     }
 
