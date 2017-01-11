@@ -6,11 +6,6 @@ It is expected initially that there will only be one client (chorusClientId) act
 However, chorusClientId is generally sent with each message, to facilitate the multiplexing of messages from more than
 one client over the same connection, if this becomes necessary
 
-The identifier for a client is the field 'chorusClientId'
-The identifier for a step is a compound key formed from 'chorusClientId' and a unique 'stepId'
-The identifier for an execution of a step is the step identifier fields plus an additional 'executionId'
-
-
 ### CONNECT
 
 A Chorus client should send this message first once a web socket connection has been established to the server.
@@ -50,7 +45,7 @@ This message signals to the interpreter that the Chorus client is ready for test
 
 ### EXECUTE_STEP
 
-The Chorus interpreter will send a Chorus client this message to ask for a step to be invoked.
+The Chorus interpreter/Step Server will send a Chorus client this message to ask for a step to be invoked.
 Note, arguments are generated my matching the capture groups in the pattern against the step text in the feature file.
 These will be sent as Strings - if required the client library should do type coercion into required types
 
