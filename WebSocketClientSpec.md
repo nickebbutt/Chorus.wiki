@@ -30,6 +30,8 @@ However, it's also possible to publish a new step dynamically even after STEPS_A
       "pattern" : "I type (.*) into the (.*) text field"             # a regular expression to match against step text in the feature files, may contain capture groups
       "pendingMessage" : "This step is pending implementation"       # Optional, set this text to indicate a step is 'pending' and the interpreter will skip any scenario which uses it
       "technicalDescription" : "exported by the class LoginDialog"   # May contain technical details which help to identify and describe the step to a developer, e.g. this may include implementing Class name,  line number if appropriate and available
+      "retryDuration" : 2                                            # "Duration in milliseconds for which Chorus Interpreter will retry a failing step, 0 to turn off retry
+      "retryInterval" : 100                                          # "Interval in milliseconds at which Chorus will poll a failing step during the retry period
     }
 
 ### STEPS_ALIGNED
